@@ -1,0 +1,118 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.31895772173382936 0.33996980689829354 0.8846957116115699 1.629484759451723
+  position -0.2463966639321606 -3.701884589386459 5.073111044428281
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 3 3
+}
+Robot {
+  translation 0 0 0.25
+  children [
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 0 1
+        anchor 0 0 0.5
+      }
+      device [
+        PositionSensor {
+          name "position1"
+        }
+        RotationalMotor {
+          name "motor1"
+        }
+      ]
+      endPoint Solid {
+        translation 0 0 0.5
+        children [
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              axis 0 1 0
+              anchor 0 0 0.25
+            }
+            device [
+              RotationalMotor {
+                name "motor2"
+              }
+              PositionSensor {
+                name "position2"
+              }
+            ]
+            endPoint Solid {
+              translation 0 0 0.75
+              rotation 0 1 0 0
+              children [
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0 1 0
+                    anchor 0 0 0.5
+                  }
+                  device [
+                    RotationalMotor {
+                      name "motor3"
+                    }
+                    PositionSensor {
+                      name "position3"
+                    }
+                  ]
+                  endPoint Solid {
+                    translation 0 0 0.9
+                    rotation 0 1 0 0
+                    children [
+                      DEF gps GPS {
+                        translation 0 0 0.4
+                      }
+                      Shape {
+                        appearance PBRAppearance {
+                          baseColor 1 0.1 1
+                        }
+                        geometry Box {
+                          size 0.05 0.05 0.8
+                        }
+                      }
+                    ]
+                  }
+                }
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 1 1 0.3
+                  }
+                  geometry Box {
+                    size 0.06 0.06 1
+                  }
+                }
+              ]
+            }
+          }
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.4 1 0.6
+            }
+            geometry Box {
+              size 0.07 0.07 0.5
+            }
+          }
+        ]
+      }
+    }
+    Shape {
+      appearance PBRAppearance {
+      }
+      geometry Box {
+        size 0.1 0.1 0.5
+      }
+    }
+  ]
+  controller "rameno"
+}
